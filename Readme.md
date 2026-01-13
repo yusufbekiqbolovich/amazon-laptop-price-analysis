@@ -184,3 +184,7 @@ This project demonstrates effective data analysis and visualization skills, usin
 
 **Full Name:** Yusufbek Murodov
 **Email:** yusufbekmurodov1210@gmail.com
+
+## Writing
+
+- [Essay: Uzbekistan — Crossroads of Civilizations and a Country in Motion](/essays/uzbekistan_essay.md)
