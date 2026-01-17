@@ -62,6 +62,12 @@ def savefig(path: Path) -> None:
     plt.savefig(path, dpi=180)
     plt.close()
 
+def remove_legend_if_present() -> None:
+    ax = plt.gca()
+    leg = getattr(ax, "legend_", None)
+    if leg is not None:
+        leg.remove()
+
 
 def main() -> int:
     args = parse_args()
@@ -89,7 +95,8 @@ def main() -> int:
     savefig(out_dir / "image_1_1.png")
 
     plt.figure(figsize=(10, 6))
-    sns.boxplot(x="brand_name", y="price", data=df, palette="deep")
+    sns.boxplot(x="brand_name", y="price", data=df, hue="brand_name", palette="deep")
+    remove_legend_if_present()
     plt.title("Price Distribution by Brand")
     plt.xlabel("Brand")
     plt.ylabel("Price")
@@ -121,7 +128,8 @@ def main() -> int:
 
     # 3) Brand market share
     plt.figure(figsize=(8, 5))
-    sns.countplot(x="brand_name", data=df, palette="bright")
+    sns.countplot(x="brand_name", data=df, hue="brand_name", palette="bright")
+    remove_legend_if_present()
     plt.title("Laptop Count by Brand")
     plt.xlabel("Brand")
     plt.ylabel("Count")
@@ -156,7 +164,10 @@ def main() -> int:
     # 5) Operating system analysis
     plt.figure(figsize=(10, 5))
     order = df["operating_system"].value_counts().index
-    sns.countplot(x="operating_system", data=df, order=order, palette="seismic")
+    sns.countplot(
+        x="operating_system", data=df, order=order, hue="operating_system", palette="seismic"
+    )
+    remove_legend_if_present()
     plt.title("Laptop Count by Operating System")
     plt.xlabel("Operating System")
     plt.ylabel("Count")
@@ -171,7 +182,8 @@ def main() -> int:
 
     # 6) Rating analysis
     plt.figure(figsize=(10, 6))
-    sns.boxplot(x="brand_name", y="rating", data=df, palette="coolwarm")
+    sns.boxplot(x="brand_name", y="rating", data=df, hue="brand_name", palette="coolwarm")
+    remove_legend_if_present()
     plt.title("Rating Distribution by Brand")
     plt.xlabel("Brand")
     plt.ylabel("Rating")
@@ -179,7 +191,10 @@ def main() -> int:
     savefig(out_dir / "image_6_1.png")
 
     plt.figure(figsize=(10, 6))
-    sns.barplot(x="brand_name", y="rating", data=df, errorbar=None, palette="coolwarm")
+    sns.barplot(
+        x="brand_name", y="rating", data=df, hue="brand_name", errorbar=None, palette="coolwarm"
+    )
+    remove_legend_if_present()
     plt.title("Average Rating by Brand")
     plt.xlabel("Brand")
     plt.ylabel("Rating")
@@ -195,7 +210,10 @@ def main() -> int:
     savefig(out_dir / "image_7_1.png")
 
     plt.figure(figsize=(10, 6))
-    sns.barplot(x="brand_name", y="reviews", data=df, errorbar=None, palette="viridis")
+    sns.barplot(
+        x="brand_name", y="reviews", data=df, hue="brand_name", errorbar=None, palette="viridis"
+    )
+    remove_legend_if_present()
     plt.title("Average Number of Reviews by Brand")
     plt.xlabel("Brand")
     plt.ylabel("Number of Reviews")
@@ -205,7 +223,8 @@ def main() -> int:
     # 8) CPU analysis
     plt.figure(figsize=(10, 6))
     cpu_order = df["cpu"].value_counts().index
-    sns.countplot(y="cpu", data=df, order=cpu_order, palette="coolwarm")
+    sns.countplot(y="cpu", data=df, order=cpu_order, hue="cpu", palette="coolwarm")
+    remove_legend_if_present()
     plt.title("Laptop Count by CPU")
     plt.xlabel("Count")
     plt.ylabel("CPU")
@@ -213,7 +232,10 @@ def main() -> int:
 
     plt.figure(figsize=(10, 6))
     cpu_avg = df.groupby("cpu", as_index=False)["price"].mean().sort_values("price", ascending=False)
-    sns.barplot(x="cpu", y="price", data=cpu_avg, palette="coolwarm", errorbar=None)
+    sns.barplot(
+        x="cpu", y="price", data=cpu_avg, hue="cpu", palette="coolwarm", errorbar=None
+    )
+    remove_legend_if_present()
     plt.title("Average Price by CPU")
     plt.xlabel("CPU")
     plt.ylabel("Average Price")
