@@ -57,7 +57,7 @@ These insights can be useful for a variety of purposes, from informing consumer 
 
 ## Data Source
 
-The data used for this project was compiled from publicly available laptop listings. The dataset is provided in the `cleaned_data.csv` file, and contains the following attributes:
+The data used for this project was compiled from publicly available laptop listings. The cleaned dataset is provided in `data/cleaned/cleaned_data.csv`, and contains the following attributes:
 * `brand_name`: The brand of the laptop.
 * `model_name`: The model name of the laptop.
 * `screen_size`: The screen size of the laptop.
