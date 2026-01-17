@@ -1,0 +1,6 @@
+pandas>=2.2
+matplotlib>=3.8
+seaborn>=0.13
+selenium>=4.15
+webdriver-manager>=4.0
+jupyter>=1.0

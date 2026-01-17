@@ -2,6 +2,46 @@
 
 This project analyzes a dataset of laptop specifications and prices to uncover trends in the laptop market. It uses data visualization techniques to provide clear insights into price distributions, feature relationships, brand market share, and other key factors influencing laptop pricing.
 
+## Quickstart (End-to-End)
+
+This repo is runnable from the project root (`/workspace`) using the scripts in `scripts/`.
+
+### 1) Install dependencies
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 2) (Optional) Scrape fresh raw data
+
+The repository already includes `data/raw/laptop_data.csv`. If you want to attempt a fresh scrape:
+
+```bash
+python3 scripts/scrape_amazon.py --max-pages 2 --output data/raw/laptop_data.csv --headless
+```
+
+Note: Amazon may block automation (CAPTCHA / bot protection), so scraping may not work reliably.
+
+### 3) Clean the raw dataset
+
+```bash
+python3 scripts/clean_data.py --input data/raw/laptop_data.csv --output data/cleaned/cleaned_data.csv
+```
+
+### 4) Generate all images used in this README
+
+```bash
+python3 scripts/make_visualizations.py --input data/cleaned/cleaned_data.csv --output-dir images
+```
+
+### 5) Run the whole pipeline with one command
+
+```bash
+python3 scripts/run_pipeline.py
+```
+
 ## Overview
 
 The goal of this analysis is to understand:
@@ -30,6 +70,38 @@ The data used for this project was compiled from publicly available laptop listi
 * `reviews`: The number of reviews of the laptop.
 * `graphics`: The type of graphics card.
 * `card_description`: If it is an integrated or dedicated card.
+
+## How the Project Works (Step-by-Step)
+
+### Step 1: Data collection (raw CSV)
+
+- **Script**: `scripts/scrape_amazon.py`
+- **Output**: `data/raw/laptop_data.csv`
+- **What happens**: Selenium opens Amazon, searches for a query (default: "laptops"), visits product pages, and extracts a consistent set of fields (brand, model, screen size, RAM, storage, CPU, OS, price, rating, reviews, graphics).
+
+### Step 2: Data cleaning (analysis-ready CSV)
+
+- **Script**: `scripts/clean_data.py`
+- **Input**: `data/raw/laptop_data.csv`
+- **Output**: `data/cleaned/cleaned_data.csv`
+- **What happens**:
+  - Converts `screen_size` to inches (float) when possible.
+  - Removes commas from `price`, fills missing prices with the median, converts INR → USD (configurable), and rounds to integer dollars.
+  - Converts `rating` to numeric and fills missing values with the mean.
+  - Cleans `reviews` strings like `"1,676 ratings"` into an integer count and fills missing values with the mean.
+  - Replaces literal `"Null"` in `storage` with the most common storage value.
+
+### Step 3: Visualization (PNG outputs)
+
+- **Script**: `scripts/make_visualizations.py`
+- **Input**: `data/cleaned/cleaned_data.csv`
+- **Output**: `images/image_*.png`
+- **What happens**: Reproduces the same plots referenced below (price distribution, feature vs price, brand share, OS distribution, ratings/reviews, CPU analysis) and saves them as PNGs.
+
+### Step 4: Notebooks (optional exploration)
+
+- **Notebooks**: `notebooks/data_cleaning.ipynb`, `notebooks/visualizations.ipynb`
+- **Note**: Paths have been updated to use repo-relative files under `data/`.
 
 ## Analysis and Visualizations
 
